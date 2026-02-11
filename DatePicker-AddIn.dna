@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DnaLibrary Name="DatePicker Add-In"
+            RuntimeVersion="v4.0"
+            xmlns="http://schemas.exceldna.net/addin/2020/07/dnalibrary">
+
+  <ExternalLibrary Path="DatePicker.dll"
+                   ExplicitExports="false"
+                   LoadFromBytes="true"
+                   Pack="true"
+                   IncludePdb="false" />
+
+  <CustomUI>
+    <customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui"
+              onLoad="RibbonLoaded">
+
+      <ribbon>
+        <tabs>
+
+          <tab id="CustomTab" getLabel="GetTabLabel">
+
+            <!-- ========================= -->
+            <!-- ГРУППА 1: Календарь       -->
+            <!-- ========================= -->
+            <group id="DatePickerGroup" getLabel="GetDatePickerGroupLabel">
+
+              <button id="ButtonMonth"
+                      getLabel="GetMonthButtonLabel"
+                      imageMso="CalendarInsert"
+                      size="large"
+                      onAction="DisplayMonthDatepicker"
+                      getScreentip="GetTip_ButtonMonth"
+                      getSupertip="GetSuperTip_ButtonMonth"
+                      getVisible="GetCalendarButtonsVisible" />
+
+              <button id="ButtonYear"
+                      getLabel="GetYearButtonLabel"
+                      imageMso="AppointmentColorDialog"
+                      size="large"
+                      onAction="DisplayYearDatepicker"
+                      getScreentip="GetTip_ButtonYear"
+                      getSupertip="GetSuperTip_ButtonYear"
+                      getVisible="GetCalendarButtonsVisible" />
+
+              <separator id="sepTrigger" />
+
+              <toggleButton id="TriggerEnabled"
+                            getLabel="GetTriggerButtonLabel"
+                            imageMso="NewComment"
+                            size="large"
+                            onAction="TriggerClicked"
+                            getScreentip="GetTip_Trigger"
+                            getSupertip="GetSuperTip_Trigger"
+                            getPressed="GetTriggerState" />
+
+            </group>
+
+            <!-- ========================= -->
+            <!-- ГРУППА 2: Настройки       -->
+            <!-- ========================= -->
+            <group id="SettingsGroup" getLabel="GetSettingsGroupLabel">
+
+              <!-- Анимация -->
+              <button id="AnimTypeButton"
+                      size="large"
+                      getImage="GetAnimationTypeImage"
+                      getLabel="GetAnimationTypeLabel"
+                      getScreentip="GetTip_Anim"
+                      getSupertip="GetSuperTip_Anim"
+                      onAction="AnimationTypeCycle" />
+
+              <separator id="sepAnim" />
+
+              <!-- Показать / Скрыть -->
+              <toggleButton id="SettingsToggle"
+                            getImage="GetSettingsToggleImage"
+                            size="large"
+                            getLabel="GetSettingsToggleLabel"
+                            showLabel="true"
+                            onAction="OnSettingsToggle"
+                            getScreentip="GetTip_SettingsToggle"
+                            getSupertip="GetSuperTip_SettingsToggle"
+                            getPressed="GetSettingsToggleState" />
+
+              <separator id="sepSettings"
+                         getVisible="GetSettingsContentVisible" />
+
+              <!-- 2. Ячейка -->
+              <splitButton id="ColumnSplitSettings"
+                           getVisible="GetSettingsContentVisible">
+
+                <button id="ColumnMainSettings"
+                        getLabel="GetColumnMainLabel"
+                        getScreentip="GetTip_Column"
+                        getSupertip="GetSuperTip_Column"
+                        onAction="ColumnMainClicked" />
+
+                <menu id="ColumnMenuSettings">
+                  <button id="COL_A" label="A" onAction="ColumnMenuItemClicked" />
+                  <button id="COL_B" label="B" onAction="ColumnMenuItemClicked" />
+                  <button id="COL_C" label="C" onAction="ColumnMenuItemClicked" />
+                  <button id="COL_D" label="D" onAction="ColumnMenuItemClicked" />
+                  <button id="COL_E" label="E" onAction="ColumnMenuItemClicked" />
+                </menu>
+
+              </splitButton>
+
+              <!-- 3. Событие -->
+              <splitButton id="EventSplitSettings"
+                           getVisible="GetSettingsContentVisible">
+
+                <button id="EventMainSettings"
+                        getLabel="GetEventMainLabel"
+                        getScreentip="GetTip_Event"
+                        getSupertip="GetSuperTip_Event"
+                        onAction="EventMainClicked" />
+
+                <menu id="EventMenuSettings">
+                  <button id="EVT_CLICK"    getLabel="GetEventClickLabel"    onAction="EventMenuItemClicked" />
+                  <button id="EVT_DBLCLICK" getLabel="GetEventDblClickLabel" onAction="EventMenuItemClicked" />
+                </menu>
+
+              </splitButton>
+
+              <separator id="sepLang" getVisible="GetSettingsContentVisible" />
+
+              <!-- 4. Язык -->
+              <gallery id="LangGallery"
+                      getLabel="GetLangSwitchLabel"
+                      imageMso="SetLanguage"
+                      size="large"
+                      showLabel="false"
+                      columns="1"
+                      rows="5"
+                      itemWidth="90"
+                      itemHeight="32"
+                      onAction="OnLangGallerySelect"
+                      getSelectedItemIndex="GetLangSelectedIndex"
+                      getScreentip="GetTip_Lang"
+                      getSupertip="GetSuperTip_Lang"
+                      getVisible="GetSettingsContentVisible">
+
+                <item id="LANG_RU" label="Русский" />
+                <item id="LANG_EN" label="English" />
+                <item id="LANG_DE" label="Deutsch" />
+                <item id="LANG_FR" label="Français" />
+                <item id="LANG_ZH" label="中文" />
+
+              </gallery>
+
+            </group>
+
+            <!-- ========================= -->
+            <!-- ГРУППА 3: Инфо            -->
+            <!-- ========================= -->
+            <group id="AboutGroup" getLabel="GetAboutGroupLabel">
+
+              <button id="HelpButton"
+                      getLabel="GetHelpButtonLabel"
+                      imageMso="Help"
+                      size="large"
+                      getScreentip="GetTip_Help"
+                      getSupertip="GetSuperTip_Help"
+                      onAction="OnHelpClick" />
+
+            </group>
+
+          </tab>
+
+        </tabs>
+      </ribbon>
+
+    </customUI>
+  </CustomUI>
+
+</DnaLibrary>
